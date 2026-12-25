@@ -3,49 +3,231 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Travel | Ricky's Home Dashboard</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@700&display=swap" rel="stylesheet" />
+  <title>Travel &amp; Maps | Ricky's Home Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://api.tomtom.com/maps-sdk-for-web/cdn/6.x/6.25.0/maps/maps.css" />
   <style>
-    body {
+    :root {
+      --bg: #070b12;
+      --surface: rgba(17, 25, 40, 0.78);
+      --border: rgba(255, 255, 255, 0.12);
+      --glow: rgba(34, 211, 238, 0.35);
+      --accent: #22d3ee;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
       font-family: 'Inter', sans-serif;
-      background: #070b12;
-      color: #f1f5f9;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 1.5rem;
-      margin: 0;
+      background: radial-gradient(circle at top left, #0f172a 0%, var(--bg) 55%, #04070d 100%);
+      color: var(--text);
+      overflow: hidden;
     }
-    .panel {
-      max-width: 480px;
-      width: 100%;
-      padding: 2rem;
-      border-radius: 16px;
-      background: rgba(17, 25, 40, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1.25rem;
+      background: rgba(10, 15, 26, 0.9);
+      border-bottom: 1px solid var(--border);
       backdrop-filter: blur(16px);
-      text-align: center;
+      z-index: 10;
     }
-    h1 { font-family: 'Plus Jakarta Sans', sans-serif; margin-bottom: 0.5rem; }
-    p { color: #94a3b8; margin-bottom: 1.5rem; }
-    a {
-      display: inline-block;
-      padding: 0.65rem 1.25rem;
-      border-radius: 10px;
-      color: #22d3ee;
-      text-decoration: none;
-      border: 1px solid rgba(34, 211, 238, 0.45);
-      background: rgba(34, 211, 238, 0.08);
+    h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.35rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+    .pill, .btn {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.82rem;
+      color: var(--text);
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.45rem 0.85rem;
+      cursor: pointer;
+    }
+    .clock { color: var(--accent); font-weight: 600; }
+    .btn:hover, .btn:focus-visible, .btn.active {
+      outline: none;
+      border-color: rgba(34, 211, 238, 0.6);
+      box-shadow: 0 0 18px var(--glow);
+    }
+    .main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      min-height: 0;
+    }
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding: 1rem;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      overflow-y: auto;
+    }
+    .controls { display: flex; gap: 0.5rem; }
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(7, 11, 18, 0.85);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+    }
+    .status { font-size: 0.82rem; color: var(--muted); }
+    .results { display: flex; flex-direction: column; gap: 0.5rem; }
+    .result {
+      padding: 0.7rem 0.85rem;
+      border-radius: 10px;
+      background: rgba(7, 11, 18, 0.65);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      line-height: 1.35;
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .result:hover {
+      border-color: rgba(34, 211, 238, 0.55);
+      box-shadow: 0 0 14px var(--glow);
+    }
+    #map { width: 100%; height: 100%; min-height: 360px; }
+
+    @media (max-width: 800px) {
+      html, body { overflow: auto; }
+      .app { height: auto; min-height: 100vh; }
+      .main { grid-template-columns: 1fr; }
+      .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+      #map { height: 60vh; }
     }
   </style>
 </head>
 <body>
-  <div class="panel">
-    <h1>Travel</h1>
-    <p>Coming Soon &mdash; placeholder route verified.</p>
-    <a href="../../homepage/index.html">&larr; Back to Dashboard</a>
+  <div class="app">
+    <header>
+      <h1>Travel &amp; Maps</h1>
+      <div class="meta">
+        <span class="pill clock" id="clock">00:00:00</span>
+        <button class="btn active" id="trafficBtn" type="button">Traffic: ON</button>
+        <a class="btn" href="../../homepage/index.html">&larr; Dashboard</a>
+      </div>
+    </header>
+
+    <div class="main">
+      <aside class="sidebar">
+        <div class="controls">
+          <input id="poiInput" type="text" placeholder="Search POIs (coffee, petrol...)" />
+          <button class="btn" id="searchBtn" type="button">Go</button>
+        </div>
+        <div class="status" id="status">Loading TomTom configuration...</div>
+        <div class="results" id="results"></div>
+      </aside>
+      <div id="map"></div>
+    </div>
   </div>
+
+  <script src="https://api.tomtom.com/maps-sdk-for-web/cdn/6.x/6.25.0/maps/maps-web.min.js"></script>
+  <script>
+    const center = [0.5835, 51.5525]; // Canvey Island [lng, lat]
+    let map, apiKey = '', trafficOn = true;
+
+    function tick() {
+      document.getElementById('clock').textContent =
+        new Date().toLocaleTimeString('en-GB', { hour12: false });
+    }
+    tick(); setInterval(tick, 1000);
+
+    async function init() {
+      const res = await fetch('/api/config');
+      const cfg = await res.json();
+      apiKey = cfg.tomtomApiKey || '';
+      const statusEl = document.getElementById('status');
+
+      if (!apiKey || apiKey === 'your_tomtom_api_key_here') {
+        statusEl.textContent = 'Missing TOMTOM_API_KEY in .env.';
+        return;
+      }
+
+      map = tt.map({
+        key: apiKey,
+        container: 'map',
+        center,
+        zoom: 12,
+        theme: { style: 'main', layer: 'basic', sourceName: 'vectorTiles' }
+      });
+
+      map.addControl(new tt.NavigationControl());
+      map.on('load', () => {
+        setTraffic(true);
+        statusEl.textContent = 'Live TomTom map ready (Canvey Island).';
+      });
+    }
+
+    function setTraffic(enabled) {
+      trafficOn = enabled;
+      const btn = document.getElementById('trafficBtn');
+      btn.textContent = `Traffic: ${enabled ? 'ON' : 'OFF'}`;
+      btn.classList.toggle('active', enabled);
+      if (!map) return;
+      if (enabled) {
+        map.showTrafficFlow();
+        map.showTrafficIncidents();
+      } else {
+        map.hideTrafficFlow();
+        map.hideTrafficIncidents();
+      }
+    }
+
+    async function searchPoi() {
+      const q = document.getElementById('poiInput').value.trim();
+      if (!q || !apiKey) return;
+      const statusEl = document.getElementById('status');
+      const resultsEl = document.getElementById('results');
+      statusEl.textContent = `Searching for "${q}"...`;
+      resultsEl.innerHTML = '';
+
+      const url = `https://api.tomtom.com/search/2/search/${encodeURIComponent(q)}.json?key=${encodeURIComponent(apiKey)}&lat=${center[1]}&lon=${center[0]}&radius=8000&limit=8`;
+      const r = await fetch(url);
+      const data = await r.json();
+      const items = data.results || [];
+
+      statusEl.textContent = items.length ? `Found ${items.length} nearby results.` : 'No nearby results found.';
+      items.forEach((item) => {
+        const div = document.createElement('div');
+        div.className = 'result';
+        const name = item.poi?.name || item.address?.freeformAddress || 'Result';
+        const addr = item.address?.freeformAddress || '';
+        const dist = item.dist ? ` (${(item.dist / 1000).toFixed(1)} km)` : '';
+        div.textContent = `${name}${dist} — ${addr}`;
+        div.onclick = () => map.flyTo({ center: [item.position.lon, item.position.lat], zoom: 15 });
+        resultsEl.appendChild(div);
+      });
+    }
+
+    document.getElementById('trafficBtn').addEventListener('click', () => setTraffic(!trafficOn));
+    document.getElementById('searchBtn').addEventListener('click', searchPoi);
+    document.getElementById('poiInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') searchPoi();
+    });
+
+    init();
+  </script>
 </body>
 </html>
