@@ -1,0 +1,15 @@
+# Secrets & personal configuration
+.env
+*.env
+!.env.example
+
+# Personal local data stores
+data/*
+!data/.gitkeep
+
+# OS & Python/Node junk
+.DS_Store
+__pycache__/
+*.pyc
+node_modules/
+.venv/

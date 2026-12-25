@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ricky's Home Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b12;
+      --surface: rgba(17, 25, 40, 0.72);
+      --border: rgba(255, 255, 255, 0.12);
+      --glow: rgba(34, 211, 238, 0.35);
+      --accent: #22d3ee;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top left, #0f172a 0%, var(--bg) 55%, #04070d 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2rem 1.25rem;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .clock {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      padding: 0.6rem 1.1rem;
+      border-radius: 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 140px;
+      padding: 1.25rem;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      backdrop-filter: blur(16px);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .card:hover,
+    .card:focus-visible,
+    .card:active {
+      outline: none;
+      transform: translateY(-2px);
+      border-color: rgba(34, 211, 238, 0.55);
+      box-shadow: 0 0 24px var(--glow);
+    }
+
+    .card h2 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card p { font-size: 0.9rem; color: var(--muted); line-height: 1.4; }
+
+    .badge {
+      display: inline-block;
+      margin-top: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.72rem;
+      color: var(--accent);
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Ricky's Home Dashboard</h1>
+      </div>
+      <div class="clock" id="clock">00:00:00</div>
+    </header>
+
+    <main class="grid">
+      <a class="card" href="../services/travel/index.html">
+        <div><h2>Travel &amp; Maps</h2><p>Live traffic, local POIs, time &amp; weather via TomTom.</p></div>
+        <span class="badge">PORT 3002 &bull; PLACEHOLDER</span>
+      </a>
+      <a class="card" href="../services/lorcana/index.html">
+        <div><h2>Lorcana Hub</h2><p>Card database, collections, deck builder &amp; guides.</p></div>
+        <span class="badge">PORT 3003 &bull; PLACEHOLDER</span>
+      </a>
+      <a class="card" href="../services/tides/index.html">
+        <div><h2>Tide Scale</h2><p>Mobile-friendly glanceable coastal tide times.</p></div>
+        <span class="badge">PORT 3004 &bull; PLACEHOLDER</span>
+      </a>
+      <a class="card" href="../services/planner/index.html">
+        <div><h2>Planner &amp; Lists</h2><p>To-do list, weekly meal plan &amp; shopping list.</p></div>
+        <span class="badge">PORT 3005 &bull; PLACEHOLDER</span>
+      </a>
+      <a class="card" href="../services/links/index.html">
+        <div><h2>Powerful Websites</h2><p>Curated links directory grouped by category.</p></div>
+        <span class="badge">PORT 3006 &bull; PLACEHOLDER</span>
+      </a>
+      <a class="card" href="../services/guitar/index.html">
+        <div><h2>Guitar Practice</h2><p>Song queue, backing tracks &amp; practice notes.</p></div>
+        <span class="badge">PORT 3007 &bull; PLACEHOLDER</span>
+      </a>
+      <a class="card" href="../services/bulletin/index.html">
+        <div><h2>Family Bulletin</h2><p>Shared board &amp; upcoming event countdowns.</p></div>
+        <span class="badge">PORT 3008 &bull; PLACEHOLDER</span>
+      </a>
+      <a class="card" href="../services/notes/index.html">
+        <div><h2>Quick Notes</h2><p>Fast capture scratchpad for household notes.</p></div>
+        <span class="badge">PORT 3009 &bull; PLACEHOLDER</span>
+      </a>
+    </main>
+  </div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clock').textContent = now.toLocaleTimeString('en-GB', { hour12: false });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
